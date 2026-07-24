@@ -5,13 +5,16 @@ const envSchema = z.object({
     .string()
     .optional()
     .transform((val) => {
-      if (!val || !val.trim()) return "http://localhost:3000";
+      if (!val || !val.trim()) return "https://gitora-md.vercel.app";
       const trimmed = val.trim().replace(/\/+$/, "");
       try {
         const u = new URL(trimmed);
+        if (u.hostname.toLowerCase() === "localhost" || u.hostname === "127.0.0.1") {
+          return u.origin;
+        }
         return u.origin;
       } catch {
-        return "http://localhost:3000";
+        return "https://gitora-md.vercel.app";
       }
     }),
 
@@ -63,6 +66,18 @@ export function getEnv(): EnvConfig {
     ...parsed,
     isGitoraIconsAvailable,
   };
+}
+
+export function getMetadataBase(): URL {
+  const currentAppUrl = env.APP_URL;
+  if (!currentAppUrl || currentAppUrl.includes("localhost") || currentAppUrl.includes("127.0.0.1")) {
+    return new URL("https://gitora-md.vercel.app");
+  }
+  try {
+    return new URL(currentAppUrl);
+  } catch {
+    return new URL("https://gitora-md.vercel.app");
+  }
 }
 
 export const env = getEnv();

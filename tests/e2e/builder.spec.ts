@@ -47,10 +47,10 @@ test.describe("Builder Page Flow — Core Operations", () => {
 
     await expect(page.getByRole("heading", { name: /Reset Builder Draft\?/i })).toBeVisible();
     await page.getByRole("button", { name: /Reset Draft/i }).click();
+    await expect(resetTrigger).toBeFocused();
 
     await page.getByRole("button", { name: /Step 2: Profile/i }).click();
     await expect(page.getByLabel(/Full Name/i)).toHaveValue("");
-    await expect(resetTrigger).toBeFocused();
   });
 
   test("downloads valid UTF-8 README.md file preserving Unicode and single trailing newline", async ({ page }) => {

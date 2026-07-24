@@ -49,10 +49,10 @@ export const metadata: Metadata = {
       "Create a professional GitHub Profile README with curated templates, GitHub-style live preview, technology icons, and Markdown export.",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Gitora.md — GitHub Profile README Builder",
+        alt: "Gitora.md — Beautiful README files in minutes",
       },
     ],
   },
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     title: "Gitora.md — GitHub Profile README Builder",
     description:
       "Create a professional GitHub Profile README with templates, live preview, technology icons, and Markdown export.",
-    images: ["/twitter-image"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

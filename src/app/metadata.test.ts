@@ -30,10 +30,10 @@ describe("Root & Route Social Sharing Metadata QA", () => {
     expect(og?.title).toBe("Gitora.md — GitHub Profile README Builder");
     expect(og?.images).toEqual([
       {
-        url: "/opengraph-image",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Gitora.md — GitHub Profile README Builder",
+        alt: "Gitora.md — Beautiful README files in minutes",
       },
     ]);
 
@@ -41,7 +41,7 @@ describe("Root & Route Social Sharing Metadata QA", () => {
     const twitter = rootMetadata.twitter as Record<string, unknown>;
     expect(twitter?.card).toBe("summary_large_image");
     expect(twitter?.title).toBe("Gitora.md — GitHub Profile README Builder");
-    expect(twitter?.images).toEqual(["/twitter-image"]);
+    expect(twitter?.images).toEqual(["/og-image.png"]);
 
     // Robots
     expect(rootMetadata.robots).toEqual({

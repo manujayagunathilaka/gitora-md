@@ -18,11 +18,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const data = getTemplateDetailData(templateId);
   if (!data) return {};
 
+  const pageTitle = `${data.name} README Template`;
+  const canonicalUrl = `/templates/${data.id}`;
+
   return {
-    title: `${data.name} README Template — Gitora.md`,
+    title: pageTitle,
     description: data.description,
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
-      title: `${data.name} README Template`,
+      title: `${pageTitle} — Gitora.md`,
+      description: data.description,
+      url: canonicalUrl,
+    },
+    twitter: {
+      title: `${pageTitle} — Gitora.md`,
       description: data.description,
     },
   };

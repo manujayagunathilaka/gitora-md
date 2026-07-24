@@ -3,8 +3,23 @@ import { BuilderShell } from "@/components/builder/builder-shell";
 import { getTemplate } from "@/templates/registry";
 
 export const metadata: Metadata = {
-  title: "README Builder — Gitora.md",
-  description: "Customize and generate your GitHub Profile README.",
+  title: "README Builder",
+  description:
+    "Build and export a professional GitHub Profile README using a guided editor, technology icons, layout controls, and GitHub-style live preview.",
+  alternates: {
+    canonical: "/builder",
+  },
+  openGraph: {
+    title: "README Builder — Gitora.md",
+    description:
+      "Build and export a professional GitHub Profile README using a guided editor, technology icons, layout controls, and GitHub-style live preview.",
+    url: "/builder",
+  },
+  twitter: {
+    title: "README Builder — Gitora.md",
+    description:
+      "Build and export a professional GitHub Profile README using a guided editor, technology icons, layout controls, and GitHub-style live preview.",
+  },
 };
 
 interface BuilderPageProps {

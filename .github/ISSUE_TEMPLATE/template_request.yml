@@ -1,0 +1,26 @@
+name: README Template Request
+description: Propose a new README template design or section arrangement.
+title: "[Template]: "
+labels: ["template"]
+body:
+  - type: textarea
+    id: concept
+    attributes:
+      label: Template Concept & Target Audience
+      description: Describe the design style (e.g., minimal, visual, modern) and target developer persona.
+    validations:
+      required: true
+  - type: textarea
+    id: sections
+    attributes:
+      label: Proposed Sections & Layout
+      description: Outline the visual hierarchy and section order.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Screenshots or Examples
+      description: Attach screenshots, links to sample GitHub READMEs, or mockups.
+    validations:
+      required: false
